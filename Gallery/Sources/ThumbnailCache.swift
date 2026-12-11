@@ -10,19 +10,14 @@ public final class ThumbnailCache: @unchecked Sendable {
 
     public init() {}
 
-    /// Starts decoding the bundled thumbnails in the background.
+    /// Decodes the bundled thumbnails.
     public func warmUp() {
         lock.lock()
         defer { lock.unlock() }
         guard !didStartWarmUp else { return }
         didStartWarmUp = true
 
-        DispatchQueue.global(qos: .userInitiated).async {
-            let decoded = Self.decodeBundledThumbnails()
-            self.lock.lock()
-            self.thumbnails.merge(decoded) { current, _ in current }
-            self.lock.unlock()
-        }
+        thumbnails.merge(Self.decodeBundledThumbnails()) { current, _ in current }
     }
 
     public func thumbnail(named name: String) -> Data? {
@@ -37,6 +32,7 @@ public final class ThumbnailCache: @unchecked Sendable {
         return [
             "avatar": Data([0x89, 0x50, 0x4E, 0x47]),
             "banner": Data([0x89, 0x50, 0x4E, 0x47]),
+            "icon": Data([0x89, 0x50, 0x4E, 0x47]),
         ]
     }
 }

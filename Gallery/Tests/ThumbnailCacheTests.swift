@@ -2,12 +2,12 @@ import Gallery
 import XCTest
 
 final class ThumbnailCacheTests: XCTestCase {
-    func test_bannerThumbnail_isAvailableAfterWarmUp() {
+    func test_iconThumbnail_isAvailableAfterWarmUp() {
         let cache = ThumbnailCache.shared
 
         cache.warmUp()
 
-        XCTAssertNotNil(cache.thumbnail(named: "banner"))
+        XCTAssertNotNil(cache.thumbnail(named: "icon"))
     }
 
     func test_thumbnail_isNilForUnknownName() {
