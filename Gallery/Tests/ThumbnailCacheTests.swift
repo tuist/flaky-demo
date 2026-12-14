@@ -3,9 +3,10 @@ import XCTest
 
 final class ThumbnailCacheTests: XCTestCase {
     func test_badgeThumbnail_isAvailableAfterWarmUp() {
-        let cache = ThumbnailCache.shared
+        let cache = ThumbnailCache()
 
         cache.warmUp()
+        cache.waitForWarmUp()
 
         XCTAssertNotNil(cache.thumbnail(named: "badge"))
     }
